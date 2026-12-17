@@ -14,6 +14,8 @@ const CONFIG_FILES: &[&str] = &[
     "horizon-graphics.txt",
     "horizon-touch.json",
     "horizon-keypad.json",
+    // Safe launcher profile selector; account tokens and credentials are deliberately excluded.
+    "android-launcher.json",
 ];
 static GAME_ACTIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 pub fn set_game_active(active: bool) {
