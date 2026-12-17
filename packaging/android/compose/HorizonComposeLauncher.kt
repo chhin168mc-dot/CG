@@ -477,7 +477,7 @@ fun HorizonComposeLauncherApp(
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Text(
-                                text = "HORIZON",
+                                text = "NOKORLAUNCHER",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.primary,
                             )
