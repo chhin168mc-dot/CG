@@ -115,8 +115,9 @@ private val FpsPresets = listOf(
 
 /**
  * Crisp Minecraft-native pixel font loader for NokorLauncher.
- * Prioritizes bundled Monocraft / Minecraft TTF assets before falling back
- * to PixelifySans and system monospace.
+ * Prioritizes bundled pixel fonts. Android system sans-serif is the final fallback
+ * so Khmer glyphs can use the platform Noto Sans Khmer fallback when a pixel font
+ * does not contain those code points.
  */
 @Composable
 fun rememberMinecraftFontFamily(): FontFamily {
@@ -136,7 +137,7 @@ fun rememberMinecraftFontFamily(): FontFamily {
         )
         assetPaths.firstNotNullOfOrNull { path ->
             runCatching { FontFamily(Typeface.createFromAsset(context.assets, path)) }.getOrNull()
-        } ?: FontFamily.Monospace
+        } ?: FontFamily(Typeface.create("sans-serif", Typeface.NORMAL))
     }
 }
 
