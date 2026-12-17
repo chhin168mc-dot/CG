@@ -82,7 +82,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private const val HORIZON_DISCORD_URL = "https://discord.gg/CjyWBu2mC7"
-private const val HORIZON_GITHUB_URL = "https://github.com/GoyDevv/Horizon-Android"
+private const val HORIZON_GITHUB_URL = "https://github.com/chhin168mc-dot/CG"
 
 private val PixelCardShape = RoundedCornerShape(8.dp)
 private val PixelButtonShape = RoundedCornerShape(6.dp)
@@ -114,7 +114,7 @@ private val FpsPresets = listOf(
 )
 
 /**
- * Crisp Minecraft-native pixel font loader for Horizon Android.
+ * Crisp Minecraft-native pixel font loader for NokorLauncher.
  * Prioritizes bundled Monocraft / Minecraft TTF assets before falling back
  * to PixelifySans and system monospace.
  */
@@ -378,7 +378,7 @@ fun HorizonArchiveMigrationNoticeCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Horizon Android will soon be archived and replaced by Diamond Launcher.",
+                    text = "Welcome to NokorLauncher — your Minecraft launcher for Android.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 2,
