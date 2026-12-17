@@ -14,6 +14,8 @@ const CONFIG_FILES: &[&str] = &[
     "horizon-graphics.txt",
     "horizon-touch.json",
     "horizon-keypad.json",
+    // Safe launcher profile selector; account tokens and credentials are deliberately excluded.
+    "android-launcher.json",
 ];
 static GAME_ACTIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 pub fn set_game_active(active: bool) {
@@ -143,7 +145,7 @@ fn resolve(home: &Path, id: &str) -> io::Result<Document> {
 fn row(home: &Path, id: &str) -> io::Result<Value> {
     if id == ROOT {
         return Ok(
-            json!({"document_id": ROOT, "_display_name": "Horizon Android",
+            json!({"document_id": ROOT, "_display_name": "NokorLauncher",
             "mime_type": DIRECTORY, "flags": 8}),
         );
     }
@@ -282,7 +284,7 @@ pub fn call(home: &Path, op: &str, id: &str, arg: &str) -> io::Result<Value> {
     }
     match op {
         "roots" => Ok(json!([{"root_id": ROOT, "document_id": ROOT,
-            "title": "Horizon Android", "flags": 19, "mime_types": "*/*"}])),
+            "title": "NokorLauncher", "flags": 19, "mime_types": "*/*"}])),
         "document" => Ok(json!([row(home, id)?])),
         "children" => Ok(json!(children(home, id)?)),
         "child" => Ok(json!(is_child(home, id, arg))),
